@@ -1,0 +1,14 @@
+[Unit]
+Description=DualSense — индикатор заряда и подключения
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B %h/.local/share/dualsense-panel/panel.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=graphical-session.target

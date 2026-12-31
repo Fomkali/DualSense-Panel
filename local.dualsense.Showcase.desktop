@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Демонстрация DualSense
+Comment=Пять интерактивных тестов геймпада
+Exec=/usr/bin/python3 -B "@DIR@/showcase.py"
+Icon=input-gaming
+Terminal=false
+Categories=Utility;
+Keywords=DualSense;PS5;PlayStation;Тачпад;Геймпад;
+StartupNotify=true
