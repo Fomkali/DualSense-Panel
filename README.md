@@ -1,18 +1,47 @@
-# DualSense Panel
+<p align="center">
+  <img src="dualsense-symbolic.svg" width="64" alt="">
+</p>
+<h1 align="center">DualSense Panel</h1>
+<p align="center">
+  Геймпад DualSense на рабочем столе Ubuntu: заряд в верхней панели и интерактивная 3D-демонстрация его возможностей.
+</p>
+<p align="center">
+  <a href="https://github.com/Fomkali/DualSense-Panel/releases/download/demo-video/DualSense-demo-720p.mp4"><b>▶ Скачать видео</b></a> &nbsp;·&nbsp;
+  <a href="#установка-и-управление">Установка</a> &nbsp;·&nbsp;
+  <a href="#демонстрация-dualsense">Управление</a> &nbsp;·&nbsp;
+  <a href="ATTRIBUTION.md">Атрибуция</a>
+</p>
 
-Индикатор DualSense для Ubuntu и интерактивная 3D-демонстрация возможностей геймпада: вибрации, адаптивных курков, тачпада, датчиков движения и микрофона.
+[![Сцена сенсорной панели: рисование на 3D-модели DualSense](preview-touch.png)](https://github.com/Fomkali/DualSense-Panel/releases/download/demo-video/DualSense-demo-720p.mp4)
 
-![Сцена сенсорной панели](preview-touch.png)
+<p align="center"><sub>Нажми на изображение, чтобы скачать видео демонстрации.</sub></p>
 
-[Видео пяти сцен](#видео) · [Установка](#установка-и-управление) · [Управление](#демонстрация-dualsense) · [Источники и атрибуция](ATTRIBUTION.md)
+> **Микрофон:** реакция на голос в реальном использовании пока не работает или не подтверждена. Тесты и видео используют имитацию сигнала.
 
-> **Известная проблема:** в реальном использовании микрофон может не реагировать на голос и звук. Исправление пока не подтверждено; автоматические тесты используют имитацию сигнала.
+## Взгляни на возможности
 
-Независимый проект, вдохновлённый демонстрацией DualSense на PS5; он не связан с Sony Interactive Entertainment. Сцены являются самостоятельной реализацией и могут отличаться от оригинала.
+| | |
+| --- | --- |
+| **Индикатор** | Заряд, состояние подключения и зарядки, уведомление о низком заряде и тест вибрации в верхней панели. |
+| **Пять сцен** | Вибрация, адаптивные курки, рисование на тачпаде, датчики движения и турбина микрофона. |
+| **Объёмная модель** | Анимированные детали, свет и эффекты; управление геймпадом, клавиатурой и мышью. |
+
+<p align="center">
+  <img src="docs/screenshots/preview-triggers.jpg" width="49%" alt="Демонстрация адаптивных курков">
+  <img src="docs/screenshots/preview-motion.jpg" width="49%" alt="Демонстрация датчиков движения">
+</p>
+<p align="center"><sub>Адаптивные курки &nbsp; / &nbsp; Датчики движения</sub></p>
 
 ## Видео
 
-Ролик сохранён частями в `video/`. Чтобы собрать его после клонирования, выполни:
+[Скачать видео пяти сцен](https://github.com/Fomkali/DualSense-Panel/releases/download/demo-video/DualSense-demo-720p.mp4) · MP4 · 720p, 30 FPS
+
+Это программный предпросмотр без звука с имитацией действий и тестовым сигналом. Он показывает оформление сцен, но не подтверждает работу физических устройств. [Страница видео](https://github.com/Fomkali/DualSense-Panel/releases/tag/demo-video).
+
+<details>
+<summary>Оригинал в 1080p, 60 FPS</summary>
+
+Полная версия хранится в репозитории частями. После клонирования собери файл и проверь его контрольную сумму:
 
 ```bash
 cat video/DualSense-preview.mp4.part* > DualSense-preview.mp4
@@ -20,6 +49,10 @@ sha256sum DualSense-preview.mp4
 ```
 
 SHA-256: `4a90af71f6214bc7e1708fe376dc3f31762873d0f9d6d0ac13ec1db36c0a5acc`.
+
+</details>
+
+Независимый проект, вдохновлённый демонстрацией DualSense на PS5; он не связан с Sony Interactive Entertainment. Сцены являются самостоятельной реализацией и могут отличаться от оригинала.
 
 ## Индикатор
 
@@ -37,6 +70,8 @@ SHA-256: `4a90af71f6214bc7e1708fe376dc3f31762873d0f9d6d0ac13ec1db36c0a5acc`.
 Проверено в Ubuntu x86-64 с GNOME 50. Для установки нужны системные Python 3 с PyGObject, Dbusmenu 0.4, GLibUnix 2.0, компилятор C и заголовки Linux. Установщик работает от текущего пользователя.
 
 ```bash
+git clone https://github.com/Fomkali/DualSense-Panel.git
+cd DualSense-Panel
 ./install.sh
 systemctl --user status dualsense-panel
 ```
