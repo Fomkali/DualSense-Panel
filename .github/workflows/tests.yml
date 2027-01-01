@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    timeout-minutes: 12
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      GIO_USE_VFS: local
+    steps:
+      - name: Install Ubuntu packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git build-essential dbus-daemon \
+            python3-gi python3-cairo python3-numpy python3-moderngl python3-glcontext \
+            gir1.2-glib-2.0 gir1.2-gtk-4.0 gir1.2-dbusmenu-glib-0.4 \
+            libfontconfig1 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri libopus0 pipewire-bin
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run unit tests and render scenes with Mesa
+        run: dbus-run-session -- /usr/bin/python3 -B -m unittest -v
+      - name: Verify the user installation in a temporary directory
+        run: ./scripts/test-install.sh
