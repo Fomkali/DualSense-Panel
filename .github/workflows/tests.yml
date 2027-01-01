@@ -27,7 +27,7 @@ jobs:
             python3-gi python3-cairo python3-numpy python3-moderngl python3-glcontext \
             gir1.2-glib-2.0 gir1.2-gtk-4.0 gir1.2-dbusmenu-glib-0.4 \
             libfontconfig1 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri libopus0 pipewire-bin
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Run unit tests and render scenes with Mesa
